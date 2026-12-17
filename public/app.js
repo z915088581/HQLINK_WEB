@@ -3703,12 +3703,12 @@
     try { code = N.exportSession() || ''; } catch (e) {}
     if (!code) { toast('当前没有可导出的登录态，请先登录'); return; }
     openSheet('<h3>多设备同步登录</h3>' +
-      '<p>红旗服务端同一账号只认最新一个登录令牌，在新设备上直接短信登录会把本机顶下线。用另一台设备扫码或粘贴下方同步码，即可与本机同时在线。</p>' +
+      '<p>同步登录态与已保存的服务安全码。红旗服务端同一账号只认最新一个登录令牌，在新设备上直接短信登录会把本机顶下线；用另一台设备扫码或粘贴下方同步码，即可与本机同时在线并直接控车。</p>' +
       '<div class="qr-wrap"><div id="sync-qr-box" class="qr-ph">正在生成二维码…</div></div>' +
       '<p class="sync-or">或复制同步码</p>' +
       '<textarea id="sync-code" class="sync-box" readonly>' + esc(code) + '</textarea>' +
       '<button class="btn primary" id="sync-copy"><svg class="ic"><use href="#i-check"/></svg>复制同步码</button>' +
-      '<p class="sync-tip">同步码等同于登录凭证，请勿发给他人；任一设备重新短信登录后需重新生成。</p>');
+      '<p class="sync-tip">同步码包含登录凭证与安全码，请勿发给他人；任一设备重新短信登录或修改安全码后需重新生成。</p>');
     try {
       var b64 = N.makeQr ? N.makeQr(code) : '';
       if (b64) {
@@ -3728,7 +3728,7 @@
 
   function openImportSheet() {
     openSheet('<h3>导入登录态</h3>' +
-      '<p>扫描另一台已登录红旗LINK的设备上的同步二维码，或粘贴同步码（HQ1. 开头）。导入后无需短信验证即可直接使用，且不会把原设备顶下线。</p>' +
+      '<p>扫描另一台已登录红旗LINK的设备上的同步二维码，或粘贴同步码（HQ1. 开头）。导入后无需短信验证即可直接使用，并同步登录态与安全码，且不会把原设备顶下线。</p>' +
       '<button class="btn primary" id="sync-scan"><svg class="ic"><use href="#i-qr"/></svg>扫一扫二维码</button>' +
       '<button class="btn ghost" id="sync-pick"><svg class="ic"><use href="#i-camera"/></svg>从相册选择二维码图片</button>' +
       '<p class="sync-or">或粘贴同步码</p>' +
@@ -3765,9 +3765,12 @@
     S.aid = r.aid || '';
     S.avatar = r.avatar || '';
     S.bio = r.bio || '';
+    S.vin = r.vin || S.vin || '';
+    S.pin = r.pin || '';
+    updatePinState();
     closeSheet();
     lerr('');
-    toast('登录态已同步');
+    toast(S.pin ? '登录态与安全码已同步' : '登录态已同步，请填写安全码');
     resetData();
     enterApp();
   }

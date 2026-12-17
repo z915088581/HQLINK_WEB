@@ -386,7 +386,8 @@ function isDemo() {
     var o = {
       phone: s.phone || '', nickName: s.nickName || '', aid: s.aid || '', kcId: s.kcId || '',
       token: s.token || '', grayRefreshToken: s.grayRefreshToken || '',
-      vin: s.vin || '', avatar: s.avatar || '', bio: s.bio || '',
+      vin: s.vin || '', pin: String(s.pin || '').replace(/\D/g, '').slice(0, 6),
+      avatar: s.avatar || '', bio: s.bio || '',
       demo: demo ? '1' : '', version: VERSION
     };
     try { return 'HQ1.' + b64enc(JSON.stringify(o)); } catch (e) { return ''; }
@@ -485,11 +486,13 @@ function isDemo() {
       var demo = o.demo === '1' || o.demo === true;
       if (!demo && !o.token) return JSON.stringify({ ok: false, msg: '同步码无效' });
       var old = loadSess();
-      var samePhone = !!o.phone && o.phone === old.avatarPhone;
+      var samePhone = !!o.phone && (o.phone === old.phone || o.phone === old.avatarPhone);
+      var syncPin = String(o.pin || '').replace(/\D/g, '').slice(0, 6);
+      if (syncPin.length !== 6) syncPin = samePhone ? (old.pin || '') : '';
       var sess = {
         phone: o.phone || '', nickName: o.nickName || '', aid: o.aid || '', kcId: o.kcId || '',
         token: o.token || '', grayRefreshToken: o.grayRefreshToken || '',
-        vin: o.vin || old.vin || '', pin: old.pin || '',
+        vin: o.vin || (samePhone ? (old.vin || '') : ''), pin: syncPin,
         bio: samePhone ? (old.bio || '') : (o.bio || ''),
         avatar: samePhone ? (old.avatar || '') : (o.avatar || ''),
         demo: demo
@@ -502,7 +505,7 @@ function isDemo() {
       }
       return JSON.stringify({
         ok: true, nickName: sess.nickName, bio: sess.bio, phone: sess.phone,
-        aid: sess.aid, avatar: sess.avatar
+        aid: sess.aid, avatar: sess.avatar, vin: sess.vin, pin: sess.pin || ''
       });
     } catch (e) {
       return JSON.stringify({ ok: false, msg: '同步码无效' });
