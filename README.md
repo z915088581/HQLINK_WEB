@@ -4,7 +4,7 @@
 
 > 本项目为非官方开源项目，与一汽红旗无隶属或合作关系。所有商标、车型名称归其权利人所有。
 
-[![下载最新 APK](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E6%9C%80%E6%96%B0%20APK-v0.0.0.19-C8102E?style=for-the-badge&logo=android&logoColor=white)](https://aka.doubaocdn.com/s/HU7dly8DpF)
+[![下载最新 APK](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E6%9C%80%E6%96%B0%20APK-v0.0.0.19-C8102E?style=for-the-badge&logo=android&logoColor=white)](https://github.com/z915088581/HQLINK_APP/releases/download/v0.0.0.19/HongqiLINK-0.0.0.19.apk)
 
 ## 界面预览
 
