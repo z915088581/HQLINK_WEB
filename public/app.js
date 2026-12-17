@@ -3733,12 +3733,15 @@
       '<button class="btn ghost" id="sync-pick"><svg class="ic"><use href="#i-camera"/></svg>从相册选择二维码图片</button>' +
       '<p class="sync-or">或粘贴同步码</p>' +
       '<textarea id="sync-in" class="sync-box" placeholder="在此粘贴同步码"></textarea>' +
-      '<button class="btn primary" id="sync-apply">导入并登录</button>');
+      '<div class="field"><input id="sync-tail" type="tel" inputmode="numeric" maxlength="4" placeholder="同账号手机号后 4 位" autocomplete="off"></div>' +
+      '<p class="sync-tip">导入前需验证同步码所属账号的手机尾号（后 4 位）。</p>' +
+      '<button class="btn primary" id="sync-apply">验证并导入登录</button>');
     $('sync-apply').addEventListener('click', applySyncCode);
     function useQrResult(r) {
       if (r && r.ok && r.text) {
         if ($('sync-in')) $('sync-in').value = r.text.trim();
-        applySyncCode();
+        toast('已识别同步码，请输入同账号手机号后 4 位');
+        if ($('sync-tail')) { try { $('sync-tail').focus(); } catch (e) {} }
       } else if (r && r.msg) {
         toast(r.msg);
       }
@@ -3756,9 +3759,20 @@
   function applySyncCode() {
     var v = ($('sync-in') && $('sync-in').value ? $('sync-in').value : '').trim();
     if (!v) { toast('请先粘贴同步码'); return; }
+    var tailEl = $('sync-tail');
+    var tail = (tailEl && tailEl.value ? tailEl.value : '').replace(/\D/g, '').trim();
+    if (tail.length !== 4) {
+      toast('请输入同账号手机号后 4 位');
+      if (tailEl) { try { tailEl.focus(); } catch (e) {} }
+      return;
+    }
     var r = null;
-    try { r = JSON.parse(N.importSession(v)); } catch (e) { r = { ok: false, msg: '同步码无效' }; }
-    if (!r || !r.ok) { toast((r && r.msg) || '同步码无效'); return; }
+    try { r = JSON.parse(N.importSession(v, tail)); } catch (e) { r = { ok: false, msg: '同步码无效' }; }
+    if (!r || !r.ok) {
+      toast((r && r.msg) || '同步码无效');
+      if (tailEl) { try { tailEl.focus(); if (tailEl.select) tailEl.select(); } catch (e) {} }
+      return;
+    }
     S.loggedIn = true;
     S.phone = r.phone || '';
     S.nickName = r.nickName || '';

@@ -477,7 +477,7 @@ function isDemo() {
     reply(cbId, { ok: false, msg: '联机码请在电脑端登录页查看' });
   };
 
-  HQ.importSession = function (code) {
+  HQ.importSession = function (code, tail) {
     try {
       if (code == null) return JSON.stringify({ ok: false, msg: '同步码为空' });
       var c = String(code).trim();
@@ -485,12 +485,17 @@ function isDemo() {
       var o = JSON.parse(b64dec(c));
       var demo = o.demo === '1' || o.demo === true;
       if (!demo && !o.token) return JSON.stringify({ ok: false, msg: '同步码无效' });
+      var phone = String(o.phone || '').replace(/\D/g, '');
+      if (!/^\d{11}$/.test(phone)) return JSON.stringify({ ok: false, msg: '同步码缺少账号手机号，无法验证尾号' });
+      var tailText = String(tail == null ? '' : tail).replace(/\D/g, '');
+      if (tailText.length !== 4) return JSON.stringify({ ok: false, msg: '请输入同账号手机号后 4 位' });
+      if (phone.slice(-4) !== tailText) return JSON.stringify({ ok: false, msg: '手机尾号不正确，请核对同步码所属账号' });
       var old = loadSess();
-      var samePhone = !!o.phone && (o.phone === old.phone || o.phone === old.avatarPhone);
+      var samePhone = !!phone && (phone === old.phone || phone === old.avatarPhone);
       var syncPin = String(o.pin || '').replace(/\D/g, '').slice(0, 6);
       if (syncPin.length !== 6) syncPin = samePhone ? (old.pin || '') : '';
       var sess = {
-        phone: o.phone || '', nickName: o.nickName || '', aid: o.aid || '', kcId: o.kcId || '',
+        phone: phone, nickName: o.nickName || '', aid: o.aid || '', kcId: o.kcId || '',
         token: o.token || '', grayRefreshToken: o.grayRefreshToken || '',
         vin: o.vin || (samePhone ? (old.vin || '') : ''), pin: syncPin,
         bio: samePhone ? (old.bio || '') : (o.bio || ''),
