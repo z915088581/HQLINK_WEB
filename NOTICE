@@ -1,0 +1,9 @@
+NOTICE
+
+1. 红旗（Hongqi）、红旗 H5 等名称、标识及相关车型外观设计归其权利人所有。
+2. public/h5.glb、public/car360/、public/h360/ 下的车型渲染素材仅作为演示/学习素材，版权归原权利人所有，不属于 MIT License 授权范围；如权利人提出异议，请自行替换或删除。
+3. certs/client.p12、certs/pinned_leaf.der 不在开源仓库中提供，请使用合法途径获得的证书。
+4. 第三方组件：
+   - Three.js / GLTFLoader — MIT License
+   - qrcode-generator (public/vendor/qrcode.js) — MIT License
+   - jsQR (public/vendor/jsQR.js、public/vendor/qrimg-dec.js) — Apache License 2.0

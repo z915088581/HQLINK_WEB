@@ -1,0 +1,22 @@
+# Secrets / certificates
+certs/*
+!certs/README.md
+*.p12
+*.der
+*.jks
+*.keystore
+
+# Local data / runtime
+parking/
+node_modules/
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Backups
+*.bak
+*.bak.txt

@@ -1,0 +1,14 @@
+{
+  "name": "hqlink_web",
+  "version": "1.0.5",
+  "private": true,
+  "description": "HQLINK_WEB · 红旗LINK 网页版：浏览器车控面板与零依赖 Node 官方网关代理",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
